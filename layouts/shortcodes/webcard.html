@@ -1,68 +1,86 @@
 {{- $url := .Get "url" -}}
+{{- $title := .Get "title" | default $url -}}
+{{- $description := "" -}}
+{{- $image := .Get "image" | default "" -}}
 
-{{- $result := try (resources.GetRemote $url) -}}
+{{- $opts := dict "headers" (dict
+    "User-Agent" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    "Accept" "text/html,application/xhtml+xml"
+    "Accept-Language" "ja,en;q=0.8"
+) -}}
+
+{{- $result := try (resources.GetRemote $url $opts) -}}
 {{- with $result -}}
     {{- if .Err -}}
-        {{ warnf "Error fetching URL: %s" $url .Err }}
-        <p style="color: red;">Failed to fetch URL: {{ $url }}</p>
+        {{ warnf "Error fetching URL: %s (%s)" $url .Err }}
     {{- else -}}
         {{- $content := .Value.Content -}}
-        {{- $title := "" -}}
-        {{- $description := "" -}}
-        {{- $image := "" -}}
+        {{- $ogTitle := "" -}}
+        {{- $ogDescription := "" -}}
+        {{- $ogImage := "" -}}
 
         <!-- 抽出された<head>タグ内を探索 -->
         {{- with index (findRE "(?s)<head[^>]*>.*?</head>" $content) 0 -}}
             {{- range $meta := findRE `<meta.*?>` . -}}
                 {{- $name := replaceRE `<.*name=\"(.*?)\".*>` "$1" $meta -}}
                 {{- $property := replaceRE `<.*property=\"(.*?)\".*>` "$1" $meta -}}
-                {{- $content := replaceRE `<.*content=\"(.*?)\".*>` "$1" $meta -}}
+                {{- $metaContent := replaceRE `<.*content=\"(.*?)\".*>` "$1" $meta -}}
 
                 {{- if eq $property "og:title" -}}
-                    {{- $title = $content -}}
+                    {{- $ogTitle = $metaContent -}}
                 {{- else if eq $property "og:description" -}}
-                    {{- $description = $content -}}
+                    {{- $ogDescription = $metaContent -}}
                 {{- else if eq $property "og:image" -}}
-                    {{- $image = $content -}}
+                    {{- $ogImage = $metaContent -}}
                 {{- end -}}
 
-                {{- if and (eq $description "") (eq $name "description") -}}
-                    {{- $description = $content -}}
+                {{- if and (eq $ogDescription "") (eq $name "description") -}}
+                    {{- $ogDescription = $metaContent -}}
                 {{- end -}}
             {{- end -}}
 
             <!-- <title>タグの抽出 -->
-            {{- if eq $title "" -}}
+            {{- if eq $ogTitle "" -}}
                 {{- with index (findRE "<title>(.*?)</title>" .) 0 -}}
-                    {{- $title = replaceRE "<title>(.*?)</title>" "$1" . -}}
+                    {{- $ogTitle = replaceRE "<title>(.*?)</title>" "$1" . -}}
                 {{- end -}}
             {{- end -}}
         {{- else -}}
             {{ warnf "Failed to extract <head> from %s" $url }}
         {{- end -}}
 
-        <!-- 画像URLの処理 -->
-        {{- if and (ne $image "") (not (hasPrefix $image "http")) -}}
-            {{- $image = printf "%s%s" $url $image -}}
-        {{- end -}}
-
-        {{- $thumbnail_url := "/noimage.png" -}}
-        {{- with try (resources.GetRemote $image) -}}
-            {{- if not .Err -}}
-                {{- $thumbnail_url = .Value.RelPermalink -}}
-            {{- end -}}
-        {{- end -}}
-
-        <!-- 表示部分 -->
-        <a href="{{- $url -}}" class="webcard">
-            <div class="webcard-thumb">
-                <img src="{{ $thumbnail_url }}" alt="thumbnail" />
-            </div>
-
-            <div class="webcard-body">
-                <div class="webcard-title">{{- $title -}}</div>
-                <div class="webcard-link">{{- $url -}}</div>
-            </div>
-        </a>
+        <!-- 取得できた値だけ上書き（空なら手動指定／デフォルトのまま） -->
+        {{- with $ogTitle }}{{ $title = . }}{{ end -}}
+        {{- with $ogDescription }}{{ $description = . }}{{ end -}}
+        {{- with $ogImage }}{{ $image = . }}{{ end -}}
     {{- end -}}
 {{- end -}}
+
+<!-- 画像URLの処理（相対パスならオリジンを補う） -->
+{{- if and (ne $image "") (not (hasPrefix $image "http")) (hasPrefix $image "/") -}}
+    {{- $parsed := urls.Parse $url -}}
+    {{- $image = printf "%s://%s%s" $parsed.Scheme $parsed.Host $image -}}
+{{- end -}}
+
+{{- $thumbnail_url := "/noimage.png" -}}
+{{- if hasPrefix $image "http" -}}
+    {{- with try (resources.GetRemote $image $opts) -}}
+        {{- if not .Err -}}
+            {{- $thumbnail_url = .Value.RelPermalink -}}
+        {{- end -}}
+    {{- end -}}
+{{- else if ne $image "" -}}
+    {{- $thumbnail_url = $image -}}
+{{- end -}}
+
+<!-- 表示部分（取得に失敗してもカードは出す） -->
+<a href="{{- $url -}}" class="webcard">
+    <div class="webcard-thumb">
+        <img src="{{ $thumbnail_url }}" alt="thumbnail" />
+    </div>
+
+    <div class="webcard-body">
+        <div class="webcard-title">{{- $title -}}</div>
+        <div class="webcard-link">{{- $url -}}</div>
+    </div>
+</a>
