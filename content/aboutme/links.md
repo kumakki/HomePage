@@ -6,14 +6,14 @@ layout: "page"
 showToc: true
 tocOpen: true
 weight: 3
-lastmod: 2026-09-18
+lastmod: 2026-12-16
 ---
 
 ## 旧Twitter（現X） 旧垢
 
 {{<webcard url="https://x.com/flanchannuhuhu">}}
 
-2016年12月からずっと使い続けて来たTwitterアカウント。
+2016年12月からずっと使い続けてきたTwitterアカウント。
 残念ながら2025年に凍結されてしまったため新しいアカウントへ移行済み。
 作った当時は東方に（特にフランちゃんに）ドハマりしていたため、IDを「flanchannuhuhu」にしていた。（意外と取られてなかった）
 
@@ -38,7 +38,7 @@ lastmod: 2026-09-18
 IDは私の名前である「kumakki」とフランちゃんの「flandre」を1文字ずつ交互にくっつけたもの。
 
 
-## Youtube
+## YouTube
 
 {{<webcard url="https://m.youtube.com/channel/UCf8oEv_AUAt6YoljY3luT9g">}}
 
@@ -87,16 +87,16 @@ Misskey.ioの次にぶいちゃ民が多そうで入ったサーバー。
 {{<webcard url="https://www.twitch.tv/kumakki_vr">}}
 
 昔ちょっと配信してみようかなって思って作ったやつだけど、ほとんど配信はしてない。
-何回かやったミリしらGTA5配信のアーカイブはYoutubeに残してる。
+何回かやったミリしらGTA5配信のアーカイブはYouTubeに残してる。
 
 
-## Github
+## GitHub
 
 {{<webcard url="https://github.com/kumakki">}}
 
 あんまりまともな使い方はしてないかも。
 前にPublicリポジトリをAIがDocumentにしてくれるってやつが出たときに、特に使ってなかったけどソースだけ丸ごと上げたやつが何個かある。
-途中で放置してたり、最新化したなかったりするので、ここのソースを使って何かするのはあまりすすめしない。（こんな風に書いてるんだな～って眺めるくらいなら）
+途中で放置してたり、最新化してなかったりするので、ここのソースを使って何かするのはあまりすすめしない。（こんな風に書いてるんだな～って眺めるくらいなら）
 
 
 ## VRChat
@@ -106,11 +106,11 @@ Misskey.ioの次にぶいちゃ民が多そうで入ったサーバー。
 VRChatのアカウント。VRChat上で今まで何をしてきたか、どんなことがあったかを別ページでまとめる予定。
 
 
-## pixivFPANBOX
+## pixiv FANBOX
 
 {{<webcard url="https://kumakki.fanbox.cc/">}}
 
-最近写真の差分を上げてる人を良く見かけて、私もやってみたいなって思って始めたやつ。
+最近写真の差分を上げてる人をよく見かけて、私もやってみたいなって思って始めたやつ。
 表では上げられないようなえっちな写真を上げてるから、気になった人はぜひ！
 一応ちゃんとUnityで撮ってる。
 

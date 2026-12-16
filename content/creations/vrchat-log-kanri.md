@@ -6,14 +6,14 @@ layout: "page"
 showToc: true
 tocOpen: true
 weight: 5
-lastmod: 2026-06-30
+lastmod: 2026-12-16
 ---
 
 ## これは何？
 VRChat上でいつ誰とどこで会ったかをあとから見返せるようにしたいな～って思って作ったツール。
 でもまだこの時はプログラミング経験が浅く、ちょっと雑なつくりになってしまっているのでいつかはちゃんときれいに作り直したいな～とは思ってる。<br>
-言語はC#、フレームワークはWindowsForm、DBにはMicrosoft OfficeのAccessファイルを採用している。
-今作るならC#WPF+SQLiteとかで作りたいな～。
+言語はC#、フレームワークはWindows Forms、DBにはMicrosoft OfficeのAccessファイルを採用している。
+今作るならC# + WPF + SQLiteとかで作りたいな～。
 
 ## 何ができる？
 1時間に1回、VRChatログがあるかを確認して、あればファイル移動を試みる。
